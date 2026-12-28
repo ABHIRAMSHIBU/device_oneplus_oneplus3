@@ -55,6 +55,13 @@ fi
 
 function blob_fixup() {
     case "${1}" in
+        vendor/lib64/libperipheral_client.so)
+            python3 "${MY_DIR}/patch-peripheral-client.py" "${2}"
+            ;;
+        vendor/lib/hw/camera.msm8996.so)
+            # The HAL imports no symbols from this legacy 32-bit service library.
+            "${PATCHELF}" --remove-needed "libcameraservice.so" "${2}"
+            ;;
         vendor/lib/libwvhidl.so)
             "${PATCHELF}" --replace-needed "libprotobuf-cpp-lite.so" "libprotobuf-cpp-lite-v28.so" "${2}"
             ;;
