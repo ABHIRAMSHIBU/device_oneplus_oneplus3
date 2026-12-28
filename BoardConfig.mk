@@ -202,8 +202,9 @@ SELINUX_IGNORE_NEVERALLOWS := true
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
-    /system/lib/libui.so|libui_shim.so \
-    /system/lib64/libui.so|libui_shim.so \
+    /system/vendor/lib/libmms_hal_vstab.so|libui_shim.so \
+    /system/vendor/lib/libmms_warper_vstab.so|libui_shim.so \
+    /system/lib64/lib-imsvideocodec.so|libui_shim.so \
     /system/product/lib64/libdpmframework.so|libcutils_shim.so
 
 # Thermal
