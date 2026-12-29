@@ -28,6 +28,7 @@ ro.config.vc_call_vol_steps=7
 
 # Bluetooth
 vendor.qcom.bluetooth.soc=rome
+bluetooth.le.disable_apcf_extended_features=1
 
 # Blur
 persist.sys.sf.disable_blurs=1
